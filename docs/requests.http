@@ -1,0 +1,35 @@
+### diagramabd - exemplos de uso (VS Code REST Client / IntelliJ HTTP)
+@host = http://localhost:8080
+
+### 1. Tirar um snapshot (baseline) do schema padrao
+POST {{host}}/api/snapshots?label=baseline
+
+### 2. Tirar snapshot de outro schema
+POST {{host}}/api/snapshots?schema=BANCOTST_SCH&label=antes-release
+
+### 3. Listar snapshots
+GET {{host}}/api/snapshots
+
+### 4. Obter um snapshot completo
+GET {{host}}/api/snapshots/PON_ID_AQUI
+
+### 5. Comparar dois snapshots (JSON)
+GET {{host}}/api/snapshots/compare?from=ID_A&to=ID_B
+
+### 6. Comparar baseline vs banco vivo
+GET {{host}}/api/snapshots/compare/live?baseline=ID_A
+
+### 7. Relatorio de diff em texto
+GET {{host}}/api/reports/diff?from=ID_A&to=ID_B&format=text
+
+### 8. Relatorio de diff em HTML
+GET {{host}}/api/reports/diff?from=ID_A&to=ID_B&format=html
+
+### 9. Diagrama Mermaid (detalhado)
+GET {{host}}/api/diagram?snapshotId=ID_A&format=MERMAID&mode=DETAILED
+
+### 10. Diagrama JSON interativo (para a UI), filtrado por dominio
+GET {{host}}/api/diagram?snapshotId=ID_A&format=JSON&filter=CONTA
+
+### 11. Diagrama Graphviz DOT (resumido)
+GET {{host}}/api/diagram?snapshotId=ID_A&format=DOT&mode=SUMMARY
